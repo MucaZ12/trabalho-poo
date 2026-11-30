@@ -11,7 +11,7 @@ import java.util.Collections;
  *
  * @author Miguel Ríspoli 
  */
-public abstract class Almoxarifado {
+public class Almoxarifado {
     
     private final Map<Insumo, Integer> estoque;
     

@@ -29,7 +29,7 @@ public enum Insumo {
     public String getNomeExibicao(){
         return nomeExibicao;
     }
-    public int getGanhoLubrificacao(){
+    public int getBonusLubrificacao(){
         return ganhoLubrificacao;
     }
 }

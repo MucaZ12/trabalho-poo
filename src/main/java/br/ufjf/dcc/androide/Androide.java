@@ -4,12 +4,14 @@
  */
 package br.ufjf.dcc.androide;
 
+import br.ufjf.dcc.almoxarifado.Insumo;
 import java.util.HashSet;
 import java.util.Set;
+import br.ufjf.dcc.excecao.*;
 
 /**
  *
- * @author Murilo Cazarim
+ * @author Murilo de Paiva Cazarim (202565074AC)
  */
 public abstract class Androide {
     
@@ -47,6 +49,16 @@ public abstract class Androide {
         this.competicoesDisputadas = new HashSet<>();
     }
     
+    private int limitarAtributo(int valor) {
+        if (valor < MIN_ATRIBUTO) {
+            return MIN_ATRIBUTO;
+        }
+        if (valor > MAX_ATRIBUTO) {
+            return MAX_ATRIBUTO;
+        }
+        return valor;
+    }
+        
     private int validarIntervalo(int valor) {
         if (valor < MIN_ATRIBUTO) {
             return MIN_ATRIBUTO;
@@ -91,6 +103,202 @@ public abstract class Androide {
                 "O androide " + this.nome + " está desativado (Integridade = 0) e não pode executar ações."
             );
         }
+    }
+    
+    public int getModificadorNivel() {
+        return this.nivel / 10;
+    }
+    
+
+    
+    protected void consumirRecursos(int custoBateria, int custoLubrificacao, int custoEstabilidade) {
+        int modificador = getModificadorNivel();
+        int gastoBat = (custoBateria > 0) ? (custoBateria + modificador) : 0;
+        int gastoLub = (custoLubrificacao > 0) ? (custoLubrificacao + modificador) : 0;
+        int gastoEst = (custoEstabilidade > 0) ? (custoEstabilidade + modificador) : 0;
+
+        this.bateria = limitarAtributo(this.bateria - gastoBat);
+        this.lubrificacao = limitarAtributo(this.lubrificacao - gastoLub);
+        this.estabilidade = limitarAtributo(this.estabilidade - gastoEst);
+        recalcularIntegridade();
+    }
+    
+    protected void aplicarDesgasteDireto(int perdaBateria, int perdaLubrificacao, int perdaEstabilidade) {
+        this.bateria = limitarAtributo(this.bateria - Math.max(0, perdaBateria));
+        this.lubrificacao = limitarAtributo(this.lubrificacao - Math.max(0, perdaLubrificacao));
+        this.estabilidade = limitarAtributo(this.estabilidade - Math.max(0, perdaEstabilidade));
+        recalcularIntegridade();
+    }
+    
+    protected void recuperarAtributos(int ganhoBateria, int ganhoLubrificacao, int ganhoEstabilidade) {
+        this.bateria = limitarAtributo(this.bateria + Math.max(0, ganhoBateria));
+        this.lubrificacao = limitarAtributo(this.lubrificacao + Math.max(0, ganhoLubrificacao));
+        this.estabilidade = limitarAtributo(this.estabilidade + Math.max(0, ganhoEstabilidade));
+        recalcularIntegridade();
+    }
+    
+    protected void ganharExperiencia(int xpBase) {
+        if (this.nivel >= MAX_NIVEL) {
+            this.experiencia = MAX_ATRIBUTO;
+            return;
+        }
+        int xpLiquida = Math.max(0, xpBase - getModificadorNivel());
+        this.experiencia += xpLiquida;
+        verificarSubidaNivel();
+    }
+    
+    protected void registrarAtividade(String nomeAtividade) {
+        this.ultimaAtividade = nomeAtividade;
+    }
+    
+    public void treinarNoCircuito() throws AndroideDesativadoException, AtividadeInvalidaException {
+        validarAtivo();
+        if (this.integridade <= 40) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Integridade deve ser maior que 40.");
+        }
+        if (this.bateria < 20) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Bateria deve ser maior ou igual a 20.");
+        }
+        if (this.lubrificacao < 20) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Lubrificação deve ser maior ou igual a 20.");
+        }
+
+        executarTreinoCircuito();
+        registrarAtividade("TREINAR_CIRCUITO");
+    }
+    
+    public void mapearSetor() throws AndroideDesativadoException, AtividadeInvalidaException {
+        validarAtivo();
+        if (this.integridade <= 20) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Integridade deve ser maior que 20.");
+        }
+        if (this.bateria < 15) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Bateria deve ser maior ou igual a 15.");
+        }
+        if (this.lubrificacao < 15) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Lubrificação deve ser maior ou igual a 15.");
+        }
+
+        executarMapeamentoSetor();
+        registrarAtividade("MAPEAR_SETOR");
+    }
+    
+    public void executarDiagnostico() throws AndroideDesativadoException, AtividadeInvalidaException {
+        validarAtivo();
+        if (this.integridade <= 20) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Integridade deve ser maior que 20.");
+        }
+        if (this.bateria < 50) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Bateria deve ser maior ou igual a 50.");
+        }
+        if (this.lubrificacao < 50) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Lubrificação deve ser maior ou igual a 50.");
+        }
+
+        executarRotinaDiagnostico();
+        registrarAtividade("EXECUTAR_DIAGNOSTICO");
+    }
+    
+    public void lubrificar(Insumo insumo) throws AndroideDesativadoException, AtividadeInvalidaException {
+        validarAtivo();
+        if (insumo == null) {
+            throw new AtividadeInvalidaException("Insumo inválido para lubrificação.");
+        }
+        if (this.lubrificacao >= 90) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Lubrificação deve ser menor que 90.");
+        }
+
+        recuperarAtributos(0, insumo.getBonusLubrificacao(), 0);
+        registrarAtividade("LUBRIFICAR");
+    }
+    
+    public void recarregar() throws AndroideDesativadoException, AtividadeInvalidaException {
+        validarAtivo();
+        if (this.bateria >= 90) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Bateria deve ser menor que 90.");
+        }
+        if ("RECARREGAR".equals(this.ultimaAtividade)) {
+            throw new AtividadeInvalidaException(
+                "O androide não pode recarregar duas vezes seguidas. Realize outra atividade antes."
+            );
+        }
+
+        executarRecarga();
+        registrarAtividade("RECARREGAR");
+    }
+    
+    public void disputarCompeticao() throws AndroideDesativadoException, AtividadeInvalidaException {
+        validarAtivo();
+        if (this.integridade <= 40) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Integridade deve ser maior que 40.");
+        }
+        if (this.bateria < 50) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Bateria deve ser maior ou igual a 50.");
+        }
+        if (this.lubrificacao < 50) {
+            throw new AtividadeInvalidaException("Requisito não atendido: Lubrificação deve ser maior ou igual a 50.");
+        }
+        if (this.nivel <= 0 || this.nivel % 15 != 0) {
+            throw new AtividadeInvalidaException(
+                "Requisito não atendido: O nível deve ser múltiplo de 15 e maior que zero (15, 30, 45...)."
+            );
+        }
+        if (this.competicoesDisputadas.contains(this.nivel)) {
+            throw new AtividadeInvalidaException(
+                "O androide já disputou a competição da categoria de nível " + this.nivel + "."
+            );
+        }
+
+        this.competicoesDisputadas.add(this.nivel);
+        executarCompeticao();
+        registrarAtividade("COMPETICAO");
+    }
+    
+    public void sofrerDesgasteTurno() {
+        if (isAtivo()) {
+            aplicarDesgasteNatural();
+        }
+    }
+    
+    protected abstract void executarTreinoCircuito();
+    protected abstract void executarMapeamentoSetor();
+    protected abstract void executarRotinaDiagnostico();
+    protected abstract void executarRecarga();
+    protected abstract void executarCompeticao();
+    protected abstract void atualizarFirmware();
+    protected abstract void aplicarDesgasteNatural();
+    public abstract String getNomeModelo();
+    
+    public String getNome() {
+        return this.nome;
+    }
+    
+    public int getIdade() {
+        return this.idade;
+    }
+
+    public int getNivel() {
+        return this.nivel;
+    }
+
+    public int getExperiencia() {
+        return this.experiencia;
+    }
+
+    public int getBateria() {
+        return this.bateria;
+    }
+
+    public int getLubrificacao() {
+        return this.lubrificacao;
+    }
+
+    public int getEstabilidade() {
+        return this.estabilidade;
+    }
+
+    public int getIntegridade() {
+        return this.integridade;
     }
     
     
