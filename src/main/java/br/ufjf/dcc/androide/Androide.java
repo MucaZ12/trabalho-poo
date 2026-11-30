@@ -9,7 +9,7 @@ import java.util.Set;
 
 /**
  *
- * @author muril
+ * @author Murilo Cazarim
  */
 public abstract class Androide {
     
