@@ -22,7 +22,7 @@ e o Falcão Orbital deve compartilhar todas as tabelas do Falcão comum.
 
 \## Decisão
 
-Criou-se a classe abstrata `Androide` no pacote `br.ufjf.dcc.androide` 
+Criei a classe abstrata `Androide` no pacote `br.ufjf.dcc.androide` 
 encapsulando todos os atributos privados, o cálculo de integridade,
  o modificador de nível e as validações de pré-requisitos. 
 Os modelos concretos (`Falcao`, `Holo`, `Sentinela`, `Nautilus` e `Tita`) 
