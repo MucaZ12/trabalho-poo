@@ -6,7 +6,7 @@ package br.ufjf.dcc.almoxarifado;
 
 /**
  *
- * @author Miguel Ríspoli
+ * @author Miguel Ríspoli de Oliveira de Freitas (202565072AC)
  */
 public enum Insumo {
     

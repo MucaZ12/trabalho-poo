@@ -6,8 +6,28 @@ package br.ufjf.dcc.enums;
 
 /**
  *
- * @author Miguel Ríspoli
+ * @author Miguel Ríspoli de Oliveira de Freitas (202565072AC)
  */
 public enum EstadoEstabilidade {
     
+    INSTAVEL("Instável"),
+    ESTAVEL("Estável");
+    
+    private final String descricao;
+
+    EstadoEstabilidade(String descricao) {
+        this.descricao = descricao;
+    }
+    
+    public String getDescricao() {
+        return descricao;
+    }
+    
+    public static EstadoEstabilidade calcular(int estabilidade) {
+        if (estabilidade < 50) {
+            return INSTAVEL;
+        } else {
+            return ESTAVEL;
+        }
+    }
 }

@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Collections;
 /**
  *
- * @author Miguel Ríspoli 
+ * @author Miguel Ríspoli de Oliveira de Freitas (202565072AC)
  */
 public class Almoxarifado {
     
