@@ -11,5 +11,6 @@ import br.ufjf.dcc.excecao.*;
  * @author Murilo de Paiva Cazarim (202565074AC)
  */
 public interface Holografico {
-    public void progetarHolograma()throws AndroideDesativadoException;
+    public void projetarHolograma()throws AndroideDesativadoException;
+
 }

@@ -12,7 +12,9 @@ import br.ufjf.dcc.excecao.*;
 import br.ufjf.dcc.habilidade.*;
 import br.ufjf.dcc.io.EscritorCSV;
 import br.ufjf.dcc.io.LeitorCSV;
+import java.io.IOException;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import java.util.*;
 /**
@@ -20,34 +22,36 @@ import java.util.*;
  * @author Miguel Ríspoli de Oliveira de Freitas (202565072AC)
  */
 public class Oficina {
-    
+
+    private static final String[] MODELOS_SUPORTADOS = {
+        "FALCAO", "FALCAO_ORBITAL", "HOLO", "SENTINELA", "NAUTILUS", "TITA"
+    };
+
     private final List<Androide> androides;
     private final Almoxarifado almoxarifado;
-    
-//controle da passagem de tempo
+
     private int turnoAtual;
     private int unidadesTempoNoTurno;
-    
     private int totalAndroidesCriados;
-    
-    public Oficina() throws Exception {
+
+    public Oficina() {
         this.androides = new ArrayList<>();
         this.almoxarifado = new Almoxarifado();
         this.turnoAtual = 1;
         this.unidadesTempoNoTurno = 0;
         this.totalAndroidesCriados = 0;
-        
-        carregarDadosIniciais(); //caso os arquivos CSV falhem ao carregar
+
+        carregarDadosIniciais();
     }
-    
-    private void carregarDadosIniciais() throws Exception {
-        LeitorCSV.carregarEstoque(Path.of("dados/estoque.csv"), this.almoxarifado);
-        LeitorCSV.carregarAndroides(Path.of("dados/androides.csv"), this);
+
+    private void carregarDadosIniciais() {
+        LeitorCSV.carregarEstoque(Paths.get("dados/estoque.csv"), this.almoxarifado);
+        LeitorCSV.carregarAndroides(Paths.get("dados/androides.csv"), this);
     }
-    
-    public boolean cadastrarAndroide(Androide novo) throws OficinaException {
-        if (novo == null){
-            throw new OficinaException("Não é possível cadastrar um androide nulo.");
+
+    public boolean cadastrarAndroide(Androide novo) {
+        if (novo == null) {
+            return false;
         }
         if (this.androides.contains(novo)) {
             return false;
@@ -56,7 +60,7 @@ public class Oficina {
         this.totalAndroidesCriados++;
         return true;
     }
-    
+
     public boolean removerAndroide(String nome) {
         Androide alvo = buscarPorNome(nome);
         if (alvo != null) {
@@ -64,33 +68,37 @@ public class Oficina {
         }
         return false;
     }
-    
+
     public Androide buscarPorNome(String nome) {
-        if (nome == null || nome.isBlank()) {
+        if (nome == null || nome.trim().isEmpty()) {
             return null;
         }
         for (Androide a : this.androides) {
-            if (a.getNome().equalsIgnoreCase(nome)) {
+            if (a.getNome().equalsIgnoreCase(nome.trim())) {
                 return a;
             }
         }
         return null;
     }
-    
+
     public void listarAndroides() {
         if (this.androides.isEmpty()) {
             System.out.println("Nenhum androide cadastrado na oficina.");
             return;
         }
         System.out.println("\n--- FROTA DE ANDROIDES ---");
-        for (Androide a : this.androides) {
-            System.out.printf("- %s [%s] | Nível: %d | Status: %s%n",
+        for (int i = 0; i < this.androides.size(); i++) {
+            Androide a = this.androides.get(i);
+            System.out.printf("%d. %s [%s] | Nível: %d | Integridade: %d (%s)%n",
+                    i + 1,
+                    a.getNome(),
                     a.getNomeModelo(),
                     a.getNivel(),
-                    a.getEstadoIntegridade().getDescricao());
+                    a.getIntegridade(),
+                    a.getEstadoIntegridade());
         }
     }
-    
+
     private void avancarTempo() {
         this.unidadesTempoNoTurno++;
         if (this.unidadesTempoNoTurno >= 5) {
@@ -108,7 +116,9 @@ public class Oficina {
             }
         }
     }
-    
+
+    // ==================== ATIVIDADES ====================
+
     public void executarTreino(Androide a) throws OficinaException {
         validarAtivo(a);
         a.treinarNoCircuito();
@@ -127,14 +137,39 @@ public class Oficina {
         avancarTempo();
     }
 
-    public void executarLubrificacao(Androide a, Insumo insumo) throws OficinaException {
+    public void executarLubrificacao(Androide a, Insumo insumo) throws OficinaException, EstoqueInsuficienteException {
         validarAtivo(a);
-        if (this.almoxarifado.getQuantidade(insumo) <= 0) {
-            throw new EstoqueInsuficienteException("Estoque insuficiente de " + insumo.getNomeExibicao() + ".");
+        if (insumo == null) {
+            throw new InsumoIncompativelException("Insumo não informado.");
         }
+        validarCompatibilidadeInsumo(a, insumo);
+
+        if (this.almoxarifado.getQuantidade(insumo) <= 0) {
+            throw new EstoqueInsuficienteException("Estoque insuficiente de " + insumo.name() + ".");
+        }
+
         a.lubrificar(insumo);
         this.almoxarifado.retirar(insumo);
         avancarTempo();
+    }
+
+    private void validarCompatibilidadeInsumo(Androide a, Insumo insumo) throws InsumoIncompativelException {
+        String modelo = a.getNomeModelo();
+        boolean compativel = switch (insumo) {
+            case KIT_MANUTENCAO -> true;
+            case OLEO_SINTETICO -> modelo.equals("FALCAO") || modelo.equals("SENTINELA");
+            case OLEO_AVIACAO -> modelo.equals("FALCAO") || modelo.equals("FALCAO_ORBITAL");
+            case LUBRIFICANTE_GRAFITE -> modelo.equals("HOLO") || modelo.equals("FALCAO_ORBITAL");
+            case OLEO_SILICONE -> modelo.equals("HOLO") || modelo.equals("NAUTILUS");
+            case GRAXA_LITIO -> modelo.equals("SENTINELA") || modelo.equals("TITA");
+            case GRAXA_ALTA_PRESSAO -> modelo.equals("TITA") || modelo.equals("NAUTILUS");
+        };
+
+        if (!compativel) {
+            throw new InsumoIncompativelException(
+                "O insumo " + insumo.name() + " não é compatível com o modelo " + modelo + "."
+            );
+        }
     }
 
     public void executarRecarga(Androide a) throws OficinaException {
@@ -149,38 +184,43 @@ public class Oficina {
         avancarTempo();
     }
 
+    /**
+     * Executa a habilidade especial única do modelo (ou voar por padrão no Falcão Orbital).
+     */
     public void usarHabilidadeEspecial(Androide a) throws OficinaException {
+        usarHabilidadeEspecial(a, 1);
+    }
+
+    /**
+     * Executa a habilidade especial do androide. Para o Falcão Orbital:
+     * opcao 1 = voar(), opcao 2 = aprenderPorReforco().
+     */
+    public void usarHabilidadeEspecial(Androide a, int opcao) throws OficinaException {
         validarAtivo(a);
-        boolean executou = false;
 
-        if (a instanceof Voador v) {
-            v.voar();
-            executou = true;
-        }
-        if (a instanceof Holografico h) {
-            h.projetarHolograma();
-            executou = true;
-        }
-        if (a instanceof Submersivel s) {
-            s.submergir();
-            executou = true;
-        }
-        if (a instanceof AutoReparavel ar) {
-            ar.executarAutoReparo();
-            executou = true;
-        }
-        if (a instanceof Autodidata ad) {
-            ad.aprenderPorReforco();
-            executou = true;
-        }
-
-        if (!executou) {
-            throw new AtividadeInvalidaException("Este modelo de androide não possui habilidades especiais.");
+        if (a instanceof Autodidata && a instanceof Voador) {
+            if (opcao == 2) {
+                ((Autodidata) a).aprenderPorReforco();
+            } else {
+                ((Voador) a).voar();
+            }
+        } else if (a instanceof Voador) {
+            ((Voador) a).voar();
+        } else if (a instanceof Holografico) {
+            ((Holografico) a).projetarHolograma();
+        } else if (a instanceof Submersivel) {
+            ((Submersivel) a).submergir();
+        } else if (a instanceof AutoReparavel) {
+            ((AutoReparavel) a).executarAutoReparo();
+        } else {
+            throw new AtividadeInvalidaException(
+                "O modelo " + a.getNomeModelo() + " não possui habilidades especiais."
+            );
         }
 
         avancarTempo();
     }
-    
+
     public void reporAlmoxarifado() {
         this.almoxarifado.repor();
         System.out.println("Almoxarifado reabastecido com sucesso!");
@@ -188,12 +228,17 @@ public class Oficina {
 
     private void validarAtivo(Androide a) throws OficinaException {
         if (a == null) {
-            throw new OficinaException("Androide não informado.");
+            throw new OficinaException("Androide não encontrado ou não informado.");
         }
         if (!a.isAtivo()) {
-            throw new AndroideDesativadoException("O androide " + a.getNome() + " está desativado (Integridade = 0).");
+            throw new AndroideDesativadoException(
+                "O androide " + a.getNome() + " está desativado (Integridade = 0)."
+            );
         }
     }
+
+    // ==================== ESTATÍSTICAS E ARQUIVOS ====================
+
     public void exibirEstatisticas() {
         System.out.println("\n==================================================");
         System.out.println("            ESTATÍSTICAS DA OFICINA               ");
@@ -202,57 +247,103 @@ public class Oficina {
         System.out.println(" Androides atualmente na frota: " + androides.size());
         System.out.println(" Androides ativos: " + getQuantidadeAtivos());
         System.out.println(" Androides desativados: " + getQuantidadeDesativados());
-        System.out.println(" Turno Atual: " + turnoAtual + " | Unidades de tempo consumidas: " + unidadesTempoNoTurno + "/5");
-        
+        System.out.println(" Turno Atual: " + turnoAtual + " | Unidades de tempo no turno: " + unidadesTempoNoTurno + "/5");
+
         System.out.println("\n--- Contagem por Modelo ---");
-        for (ModeloAndroide m : ModeloAndroide.values()) {
-            long count = androides.stream().filter(a -> a.getModelo() == m).count();
-            System.out.println(" - " + m.getNomeExibicao() + ": " + count);
+        for (String modelo : MODELOS_SUPORTADOS) {
+            long count = androides.stream()
+                    .filter(a -> a.getNomeModelo().equals(modelo))
+                    .count();
+            System.out.println(" - " + modelo + ": " + count);
         }
 
         Androide maior = getAndroideMaiorNivel();
         Androide menor = getAndroideMenorNivel();
-        System.out.println("\n Androide de Maior Nível: " + (maior != null ? maior.getNome() + " (Nível " + maior.getNivel() + ")" : "Nenhum"));
-        System.out.println(" Androide de Menor Nível: " + (menor != null ? menor.getNome() + " (Nível " + menor.getNivel() + ")" : "Nenhum"));
+        System.out.println("\n Androide de Maior Nível: "
+                + (maior != null ? maior.getNome() + " (Nível " + maior.getNivel() + ")" : "Nenhum"));
+        System.out.println(" Androide de Menor Nível: "
+                + (menor != null ? menor.getNome() + " (Nível " + menor.getNivel() + ")" : "Nenhum"));
 
         System.out.println("\n--- Estado do Almoxarifado ---");
         for (Insumo insumo : Insumo.values()) {
-            System.out.printf(" - %s: %d un.%n", insumo.getNomeExibicao(), almoxarifado.getQuantidade(insumo));
+            System.out.printf(" - %s: %d un.%n", insumo.name(), almoxarifado.getQuantidade(insumo));
         }
         System.out.println("==================================================");
     }
 
     public boolean exportarEstatisticas() {
-        return EscritorCSV.exportarEstatisticas(this);
-    }
-
-    public boolean exportarAndroides() {
-        return EscritorCSV.exportarAndroides(this.androides);
-    }
-
-    public void importarAndroides(String caminho) {
         try {
-            List<Androide> novos = LeitorCSV.carregarAndroides(caminho);
-            int adicionados = 0;
-            for (Androide a : novos) {
-                if (cadastrarAndroide(a)) {
-                    adicionados++;
-                }
-            }
-            System.out.println("Importação concluída. " + adicionados + " novo(s) androide(s) cadastrado(s).");
-        } catch (Exception e) {
-            System.out.println("[ERRO NA IMPORTAÇÃO] " + e.getMessage());
+            Path gerado = EscritorCSV.exportarEstatisticas(this);
+            System.out.println("Estatísticas exportadas com sucesso em: " + gerado);
+            return true;
+        } catch (IOException e) {
+            System.out.println("Erro ao exportar estatísticas: " + e.getMessage());
+            return false;
         }
     }
 
-    // Getters auxiliares
-    public List<Androide> getAndroides() { return Collections.unmodifiableList(androides); }
-    public Almoxarifado getAlmoxarifado() { return almoxarifado; }
-    public int getTurnoAtual() { return turnoAtual; }
-    public int getUnidadesTempoNoTurno() { return unidadesTempoNoTurno; }
-    public int getTotalAndroidesCriados() { return totalAndroidesCriados; }
-    public int getQuantidadeAtivos() { return (int) androides.stream().filter(Androide::isAtivo).count(); }
-    public int getQuantidadeDesativados() { return (int) androides.stream().filter(a -> !a.isAtivo()).count(); }
+    public boolean exportarAndroides() {
+        try {
+            Path gerado = EscritorCSV.exportarAndroides(this.androides);
+            System.out.println("Androides exportados com sucesso em: " + gerado);
+            return true;
+        } catch (IOException e) {
+            System.out.println("Erro ao exportar androides: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public void importarAndroides(String caminho) {
+        if (caminho == null || caminho.trim().isEmpty()) {
+            System.out.println("Caminho do arquivo inválido.");
+            return;
+        }
+        int antes = this.totalAndroidesCriados;
+        LeitorCSV.carregarAndroides(Paths.get(caminho.trim()), this);
+        int adicionados = this.totalAndroidesCriados - antes;
+        System.out.println("Importação concluída. " + adicionados + " novo(s) androide(s) cadastrado(s).");
+    }
+
+    // ==================== GETTERS ====================
+    
+    public Map<String, Integer> getQuantidadePorModelo() {
+    Map<String, Integer> contagem = new LinkedHashMap<>();
+    for (String modelo : MODELOS_SUPORTADOS) {
+        int qtd = (int) androides.stream()
+                .filter(a -> a.getNomeModelo().equals(modelo))
+                .count();
+        contagem.put(modelo, qtd);
+    }
+    return contagem;
+    }
+
+    public List<Androide> getAndroides() {
+        return Collections.unmodifiableList(androides);
+    }
+
+    public Almoxarifado getAlmoxarifado() {
+        return almoxarifado;
+    }
+
+    public int getTurnoAtual() {
+        return turnoAtual;
+    }
+
+    public int getUnidadesTempoNoTurno() {
+        return unidadesTempoNoTurno;
+    }
+
+    public int getTotalAndroidesCriados() {
+        return totalAndroidesCriados;
+    }
+
+    public int getQuantidadeAtivos() {
+        return (int) androides.stream().filter(Androide::isAtivo).count();
+    }
+
+    public int getQuantidadeDesativados() {
+        return (int) androides.stream().filter(a -> !a.isAtivo()).count();
+    }
 
     public Androide getAndroideMaiorNivel() {
         return androides.stream().max(Comparator.comparingInt(Androide::getNivel)).orElse(null);
@@ -261,5 +352,4 @@ public class Oficina {
     public Androide getAndroideMenorNivel() {
         return androides.stream().min(Comparator.comparingInt(Androide::getNivel)).orElse(null);
     }
-    
 }

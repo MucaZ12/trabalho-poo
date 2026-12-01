@@ -64,7 +64,7 @@ public class Holo extends Androide implements Holografico {
     }
 
     @Override
-    public void progetarHolograma()throws AndroideDesativadoException {
+    public void projetarHolograma()throws AndroideDesativadoException {
         validarAtivo();
         recuperarAtributos(0, 0, 10);
         registrarAtividade("PROJETAR_HOLOGRAMA");
