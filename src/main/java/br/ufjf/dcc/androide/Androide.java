@@ -5,6 +5,10 @@
 package br.ufjf.dcc.androide;
 
 import br.ufjf.dcc.almoxarifado.Insumo;
+import br.ufjf.dcc.enums.EstadoBateria;
+import br.ufjf.dcc.enums.EstadoEstabilidade;
+import br.ufjf.dcc.enums.EstadoIntegridade;
+import br.ufjf.dcc.enums.EstadoLubrificacao;
 import java.util.HashSet;
 import java.util.Set;
 import br.ufjf.dcc.excecao.*;
@@ -152,6 +156,7 @@ public abstract class Androide {
         this.ultimaAtividade = nomeAtividade;
     }
     
+    
     public void treinarNoCircuito() throws AndroideDesativadoException, AtividadeInvalidaException {
         validarAtivo();
         if (this.integridade <= 40) {
@@ -226,6 +231,31 @@ public abstract class Androide {
 
         executarRecarga();
         registrarAtividade("RECARREGAR");
+    }
+    
+    public EstadoIntegridade getEstadoIntegridade() {
+        if (this.integridade == 0) {
+            return EstadoIntegridade.DESATIVADO;
+        }
+        if (this.integridade < 40) {
+            return EstadoIntegridade.CRITICO;
+        }
+        if (this.integridade <= 70) {
+            return EstadoIntegridade.ATENCAO;
+        }
+        return EstadoIntegridade.OPERACIONAL;
+    }
+    
+    public EstadoBateria getEstadoBateria() {
+        return (this.bateria < 50) ? EstadoBateria.BATERIA_BAIXA : EstadoBateria.CARREGADO;
+    }
+    
+    public EstadoLubrificacao getEstadoLubrificacao() {
+        return (this.lubrificacao < 50) ? EstadoLubrificacao.RESSECADO : EstadoLubrificacao.LUBRIFICADO;
+    }
+    
+    public EstadoEstabilidade getEstadoEstabilidade() {
+        return (this.estabilidade < 50) ? EstadoEstabilidade.INSTAVEL : EstadoEstabilidade.ESTAVEL;
     }
     
     public void disputarCompeticao() throws AndroideDesativadoException, AtividadeInvalidaException {
