@@ -6,7 +6,7 @@ package br.ufjf.dcc.enums;
 
 /**
  *
- * @author migue
+ * @author Miguel Ríspoli
  */
 public enum EstadoEstabilidade {
     
