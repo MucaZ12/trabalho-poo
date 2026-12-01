@@ -36,7 +36,7 @@ public abstract class Androide {
         this.idade = validarIntervalo(idade);
     }
     
-    public Androide(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade, int integridade) {
+    public Androide(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
         if(nome != null) { this.nome = nome; }
         
         this.idade = validarIntervalo(idade);
@@ -45,8 +45,9 @@ public abstract class Androide {
         this.bateria = validarIntervalo(bateria);
         this.lubrificacao = validarIntervalo(lubrificacao);
         this.estabilidade = validarIntervalo(estabilidade);
-        this.integridade = validarIntervalo(integridade);
         this.competicoesDisputadas = new HashSet<>();
+        
+        recalcularIntegridade();
     }
     
     private int limitarAtributo(int valor) {

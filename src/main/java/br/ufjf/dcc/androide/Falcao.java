@@ -4,7 +4,7 @@
  */
 package br.ufjf.dcc.androide;
 
-import br.dcc.ufjf.habilidade.Voador;
+import br.ufjf.dcc.habilidade.Voador;
 import br.ufjf.dcc.excecao.*;
 
 /**
@@ -17,8 +17,10 @@ public class Falcao extends Androide implements Voador{
         super(nome, idade);
     }
 
-    public Falcao(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade, int integridade) {
-        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, integridade);
+    public Falcao(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+        
+        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
+        
     }
 
     @Override
