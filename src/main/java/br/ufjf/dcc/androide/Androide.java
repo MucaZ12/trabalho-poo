@@ -5,10 +5,7 @@
 package br.ufjf.dcc.androide;
 
 import br.ufjf.dcc.almoxarifado.Insumo;
-import br.ufjf.dcc.enums.EstadoBateria;
-import br.ufjf.dcc.enums.EstadoEstabilidade;
-import br.ufjf.dcc.enums.EstadoIntegridade;
-import br.ufjf.dcc.enums.EstadoLubrificacao;
+import br.ufjf.dcc.enums.*;
 import java.util.HashSet;
 import java.util.Set;
 import br.ufjf.dcc.excecao.*;
