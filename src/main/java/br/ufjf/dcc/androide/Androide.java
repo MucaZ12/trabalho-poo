@@ -30,24 +30,35 @@ public abstract class Androide {
     
     
     public Androide(String nome, int idade) {
-        if(nome != null) {
-            this.nome = nome;
-        }
-        
-        this.idade = validarIntervalo(idade);
+        this(
+            nome,
+            idade,
+            0,
+            0,
+            ATRIBUTO_INICIAL_CADASTRO,
+            ATRIBUTO_INICIAL_CADASTRO,
+            ATRIBUTO_INICIAL_CADASTRO
+        );
     }
     
-    public Androide(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
-        if(nome != null) { this.nome = nome; }
-        
-        this.idade = validarIntervalo(idade);
+public Androide(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome do androide não pode ser vazio.");
+        }
+        if (idade < 0) {
+            throw new IllegalArgumentException("A idade do androide não pode ser negativa.");
+        }
+
+        this.nome = nome.trim();
+        this.idade = idade;
         this.nivel = validarIntervalo(nivel);
         this.experiencia = validarIntervalo(experiencia);
         this.bateria = validarIntervalo(bateria);
         this.lubrificacao = validarIntervalo(lubrificacao);
         this.estabilidade = validarIntervalo(estabilidade);
+        this.ultimaAtividade = "";
         this.competicoesDisputadas = new HashSet<>();
-        
+
         recalcularIntegridade();
     }
     
@@ -253,6 +264,24 @@ public abstract class Androide {
     
     public EstadoEstabilidade getEstadoEstabilidade() {
         return (this.estabilidade < 50) ? EstadoEstabilidade.INSTAVEL : EstadoEstabilidade.ESTAVEL;
+    }
+    
+    public String exibirInformacoes() {
+        return String.format(
+            "Nome: %s | Modelo: %s | Idade: %d | Nível: %d | Experiência: %d | " +
+            "Bateria: %d | Lubrificação: %d | Estabilidade: %d | Integridade: %d",
+            this.nome, getNomeModelo(), this.idade, this.nivel, this.experiencia,
+            this.bateria, this.lubrificacao, this.estabilidade, this.integridade
+        );
+    }
+    
+    public String exibirEstadoAtual() {
+        return String.format(
+            "Androide: %s (%s) -> Integridade: %s | Bateria: %s | Lubrificação: %s | Estabilidade: %s",
+            this.nome, getNomeModelo(),
+            getEstadoIntegridade(), getEstadoBateria(),
+            getEstadoLubrificacao(), getEstadoEstabilidade()
+        );
     }
     
     public void disputarCompeticao() throws AndroideDesativadoException, AtividadeInvalidaException {
