@@ -1,6 +1,6 @@
 # ADR 0003 Passagem de Tempo
 
-Status: A revisar
+Status: Aceito
 Data: 2026-12-03
 Autor principal: Miguel Ríspoli de Oliveira de Freitas (202565072AC)
 Revisor: Murilo de Paiva Cazarim (202565074AC)
