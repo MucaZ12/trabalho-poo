@@ -21,7 +21,7 @@ import java.util.Scanner;
 
 /**
  *
- * @author muril
+ * @author Murilo de Paiva Cazarim (202565074AC)
  */
 public class MenuConsole {
 
@@ -55,9 +55,7 @@ public class MenuConsole {
     }
 
     private void exibirMenu() {
-        System.out.println("\n==================================================");
         System.out.println("       OFICINA DE ANDROIDES - MENU PRINCIPAL      ");
-        System.out.println("==================================================");
         System.out.println(" 1. Cadastrar Androide");
         System.out.println(" 2. Listar Androides Cadastrados");
         System.out.println(" 3. Remover Androide");
@@ -195,7 +193,7 @@ public class MenuConsole {
         }
 
         Insumo[] insumos = Insumo.values();
-        System.out.println("\n--- INSUMOS DISPONÍVEIS NO ALMOXARIFADO ---");
+        System.out.println("\nINSUMOS DISPONÍVEIS NO ALMOXARIFADO ");
         for (int i = 0; i < insumos.length; i++) {
             int qtd = oficina.getAlmoxarifado().getQuantidade(insumos[i]);
             System.out.printf("%d. %s (+%d Lubrificação) | Estoque: %d%n",
@@ -257,7 +255,7 @@ public class MenuConsole {
         oficina.importarAndroides(caminho);
     }
 
-    // ==================== MÉTODOS AUXILIARES DE LEITURA ====================
+    // MÉTODOS AUXILIARES DE LEITURA
 
     private Androide selecionarAndroide() {
         if (oficina.getAndroides().isEmpty()) {

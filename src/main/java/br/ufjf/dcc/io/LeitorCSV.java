@@ -16,7 +16,7 @@ import java.nio.file.Path;
 
 /**
  *
- * @author muril
+ * @author Murilo de Paiva Cazarim (202565074AC)
  */
 public class LeitorCSV {
 

@@ -21,7 +21,7 @@ import java.util.Map;
 
 /**
  *
- * @author muril
+ * @author Murilo de Paiva Cazarim (202565074AC)
  */
 public class EscritorCSV {
 

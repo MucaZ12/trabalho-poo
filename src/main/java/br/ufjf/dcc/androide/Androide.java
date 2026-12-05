@@ -41,13 +41,13 @@ public abstract class Androide {
         );
     }
     
-public Androide(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
-        if (nome == null || nome.trim().isEmpty()) {
-            throw new IllegalArgumentException("O nome do androide não pode ser vazio.");
-        }
-        if (idade < 0) {
-            throw new IllegalArgumentException("A idade do androide não pode ser negativa.");
-        }
+    public Androide(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+            if (nome == null || nome.trim().isEmpty()) {
+                throw new IllegalArgumentException("O nome do androide não pode ser vazio.");
+            }
+            if (idade < 0) {
+                throw new IllegalArgumentException("A idade do androide não pode ser negativa.");
+            }
 
         this.nome = nome.trim();
         this.idade = idade;
