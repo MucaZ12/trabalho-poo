@@ -12,7 +12,11 @@ e a compatibilidade não é herdada: o `FalcaoOrbital` herda de `Falcao`, mas n�
 
 ## Decisão
 No pacote `br.ufjf.dcc.almoxarifado`, criei o enumerador `Insumo` associando cada constante ao seu bônus numérico de lubrificação (`+20`, `+35` ou `+50`). 
-Na classe `Almoxarifado`, encapsulei um `EnumMap<Insumo, Integer>` privado inicializado com zero para todos os insumos, expondo apenas operações controladas (`getQuantidade`, `definirQuantidade`, `retirar` retornando `boolean` e `repor`) e devolvendo `Collections.unmodifiableMap` em `getEstoque()`. Além disso, centralizei a validação de compatibilidade na classe `Oficina` (`validarCompatibilidadeInsumo`), onde comparo explicitamente o retorno de `getNomeModelo()` (`"FALCAO"` versus `"FALCAO_ORBITAL"`) via `switch` antes de acionar a lubrificação ou retirar unidades do estoque, lançando `InsumoIncompativelException` ou `EstoqueInsuficienteException` em caso de falha.
+Na classe `Almoxarifado`, encapsulei um `EnumMap<Insumo, Integer>` privado inicializado com zero para todos os insumos, expondo apenas operações controladas 
+(`getQuantidade`, `definirQuantidade`, `retirar` retornando `boolean` e `repor`) e devolvendo `Collections.unmodifiableMap` em `getEstoque()`. Além disso, centralizei a 
+validação de compatibilidade na classe `Oficina` (`validarCompatibilidadeInsumo`), onde comparo explicitamente o retorno de `getNomeModelo()` (`"FALCAO"` versus 
+`"FALCAO_ORBITAL"`) via `switch` antes de acionar a lubrificação ou retirar unidades do estoque, lançando `InsumoIncompativelException` ou `EstoqueInsuficienteException` 
+em caso de falha.
 
 ## Alternativas consideradas
 - Validar compatibilidade via polimorfismo ou `instanceof` na hierarquia de `Androide`: descartei essa opção porque `FalcaoOrbital` é subclasse de `Falcao`,
