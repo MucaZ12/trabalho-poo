@@ -9,6 +9,7 @@ import br.ufjf.dcc.enums.*;
 import java.util.HashSet;
 import java.util.Set;
 import br.ufjf.dcc.excecao.*;
+import java.util.Objects;
 
 /**
  *
@@ -144,6 +145,9 @@ public abstract class Androide {
     }
     
     protected void recuperarAtributos(int ganhoBateria, int ganhoLubrificacao, int ganhoEstabilidade) {
+        
+        if (!isAtivo()) return;
+        
         this.bateria = limitarAtributo(this.bateria + Math.max(0, ganhoBateria));
         this.lubrificacao = limitarAtributo(this.lubrificacao + Math.max(0, ganhoLubrificacao));
         this.estabilidade = limitarAtributo(this.estabilidade + Math.max(0, ganhoEstabilidade));
@@ -356,6 +360,21 @@ public abstract class Androide {
 
     public int getIntegridade() {
         return this.integridade;
+    }
+    
+    @Override
+    public boolean equals(Object o) {
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false; // Falcao != FalcaoOrbital
+    Androide outro = (Androide) o;
+    return idade == outro.idade && nivel == outro.nivel && experiencia == outro.experiencia
+        && bateria == outro.bateria && lubrificacao == outro.lubrificacao
+        && estabilidade == outro.estabilidade && nome.equals(outro.nome);
+    }
+
+    @Override
+    public int hashCode() {
+    return Objects.hash(getClass(), nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
     
     

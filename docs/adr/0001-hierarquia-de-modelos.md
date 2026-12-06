@@ -1,7 +1,7 @@
 \# ADR 0001 Hierarquia de modelos de androides
 
 
-Status: Aceito
+Status: Aceita
 
 Data: 2026-12-01
 

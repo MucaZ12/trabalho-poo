@@ -1,6 +1,6 @@
 # ADR 0004 Arquivos CSV
 
-Status: Aceito
+Status: Aceita
 Data: 2026-12-05
 Autor principal: Miguel Ríspoli de Oliveira de Freitas (202565072AC)
 Revisor: Murilo de Paiva Cazarim (202565074AC)

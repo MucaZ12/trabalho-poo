@@ -1,6 +1,6 @@
 # ADR 0002 Modelagem das habilidades especiais e controle de faixa de nível
 
-Status: A revisar
+Status: Aceita
 Data: 2026-12-01
 Autor principal: Murilo de Paiva Cazarim (202565074AC)
 Revisor: Miguel Ríspoli de Oliveira de Freitas (202565072AC)

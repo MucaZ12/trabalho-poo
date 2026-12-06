@@ -1,6 +1,6 @@
 # ADR 0005 Gestão do almoxarifado e compatibilidade de insumos
 
-Status: Aceito
+Status: Aceita
 Data: 2026-12-05
 Autor principal: Murilo de Paiva Cazarim (202565074AC)
 Revisor: Miguel Ríspoli de Oliveira de Freitas (202565072AC)
