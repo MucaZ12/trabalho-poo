@@ -7,7 +7,6 @@ package br.ufjf.dcc.oficina;
 import br.ufjf.dcc.almoxarifado.Almoxarifado;
 import br.ufjf.dcc.almoxarifado.Insumo;
 import br.ufjf.dcc.androide.Androide;
-import br.ufjf.dcc.enums.ModeloAndroide;
 import br.ufjf.dcc.excecao.*;
 import br.ufjf.dcc.habilidade.*;
 import br.ufjf.dcc.io.EscritorCSV;
