@@ -74,10 +74,10 @@ public abstract class Androide {
     }
         
     private int validarIntervalo(int valor) {
-        if (valor < MIN_ATRIBUTO) {
-            return MIN_ATRIBUTO;
-        } else if (valor > MAX_ATRIBUTO) {
-            return MAX_ATRIBUTO;
+        if (valor < MIN_ATRIBUTO || valor > MAX_ATRIBUTO) {
+            throw new IllegalArgumentException(
+                "Valor fora do intervalo permitido (0 a 99): " + valor
+            );
         }
         return valor;
     }
