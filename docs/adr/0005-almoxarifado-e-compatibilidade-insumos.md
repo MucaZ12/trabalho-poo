@@ -20,16 +20,17 @@ em caso de falha.
 
 ## Alternativas consideradas
 - Validar compatibilidade com polimorfismo ou `instanceof` na hierarquia de `Androide`: descartei essa opção porque `FalcaoOrbital` é subclasse de `Falcao`,
- o que faria `androide instanceof Falcao` aceitar indevidamente o `OLEO_SINTETICO` caso sobrescrevesse o método para lançar erro.
+  o que faria `androide instanceof Falcao` aceitar indevidamente o `OLEO_SINTETICO` caso sobrescrevesse o método para lançar erro.
 - Armazenar objetos de insumo com atributo `quantidade` em uma `ArrayList`: também descartei essa abordagem por permitir duplicidade de chaves e exigir 
-buscas lineares em vez de acesso direto por enumeração.
+  buscas lineares em vez de acesso direto por enumeração.
 
 ## Consequências
-Com essa decisão, garanti um forte encapsulamento do estoque (nenhuma classe externa altera quantidades diretamente), apliquei o Princípio da 
-Responsabilidade Única (SRP) ao separar o armazenamento de estoque (`Almoxarifado`) da orquestração das regras da oficina (`Oficina`) e eliminei falhas 
-de herança na compatibilidade do `FalcaoOrbital`. Em contrapartida, a inclusão de um novo modelo no sistema exigirá atualizar o `switch` de compatibilidade 
-na `Oficina`.
++ Com essa decisão, garanti um forte encapsulamento do estoque (nenhuma classe externa altera quantidades diretamente),
+  apliquei o Princípio da Responsabilidade Única (SRP) ao separar o armazenamento de estoque (`Almoxarifado`)
+  da orquestração das regras da oficina (`Oficina`) e eliminei falhas de herança na compatibilidade do `FalcaoOrbital`.
+- Em contrapartida, a inclusão de um novo modelo no sistema exigirá atualizar o `switch` de compatibilidade 
+  na `Oficina`.
 
 ## Classes e pacotes afetados
-br.ufjf.dcc.almoxarifado.Insumo, br.ufjf.dcc.almoxarifado.Almoxarifado, br.ufjf.dcc.oficina.Oficina, br.ufjf.dcc.excecao.InsumoIncompativelException, 
-br.ufjf.dcc.excecao.EstoqueInsuficienteException
+br.ufjf.dcc.almoxarifado.Insumo, br.ufjf.dcc.almoxarifado.Almoxarifado, br.ufjf.dcc.oficina.Oficina, 
+br.ufjf.dcc.excecao.InsumoIncompativelException, br.ufjf.dcc.excecao.EstoqueInsuficienteException
