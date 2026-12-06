@@ -310,8 +310,6 @@ public class Oficina {
         int adicionados = this.totalAndroidesCriados - antes;
         System.out.println("Importação concluída. " + adicionados + " novo(s) androide(s) cadastrado(s).");
     }
-
-    // ==================== GETTERS ====================
     
     public Map<String, Integer> getQuantidadePorModelo() {
     Map<String, Integer> contagem = new LinkedHashMap<>();

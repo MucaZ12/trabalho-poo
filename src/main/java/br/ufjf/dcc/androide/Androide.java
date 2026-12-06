@@ -21,7 +21,7 @@ public abstract class Androide {
     private static final int MAX_ATRIBUTO = 99;
     private static final int MAX_NIVEL = 99;
     private static final int XP_POR_NIVEL = 100;
-    private static final int ATRIBUTO_INICIAL_CADASTRO = 80;
+    private static final int ATRIBUTO_INICIAL_CADASTRO = 80; //caso nada seja digitado, o atributo assume 80
     
     private String nome, ultimaAtividade;
     
@@ -63,7 +63,7 @@ public abstract class Androide {
         recalcularIntegridade();
     }
     
-    private int limitarAtributo(int valor) {
+    private int limitarAtributo(int valor) {  //caso seja digitado um valor inválido, ele é corrigido automaticamente
         if (valor < MIN_ATRIBUTO) {
             return MIN_ATRIBUTO;
         }
@@ -73,7 +73,7 @@ public abstract class Androide {
         return valor;
     }
         
-    private int validarIntervalo(int valor) {
+    private int validarIntervalo(int valor) {  //mantém o valor sempre dentro do intervalo predefinido
         if (valor < MIN_ATRIBUTO || valor > MAX_ATRIBUTO) {
             throw new IllegalArgumentException(
                 "Valor fora do intervalo permitido (0 a 99): " + valor
@@ -82,7 +82,7 @@ public abstract class Androide {
         return valor;
     }
     
-    private void recalcularIntegridade() {
+    private void recalcularIntegridade() { //integridade == 0, signigica que o robô já era 
         if (this.bateria == 0 || this.lubrificacao == 0 || this.estabilidade == 0) {
             this.integridade = 0;
         } else {
@@ -94,7 +94,7 @@ public abstract class Androide {
         return this.integridade > 0;
     }
     
-    private void verificarSubidaNivel() {
+    private void verificarSubidaNivel() {//limita o nivel maximo que o androide pode ter e regula subida de nivel pelo xp
         if (this.nivel >= MAX_NIVEL) {
             this.experiencia = Math.min(this.experiencia, MAX_ATRIBUTO);
             return;
@@ -111,7 +111,7 @@ public abstract class Androide {
         }
     }
     
-    protected void validarAtivo() throws AndroideDesativadoException {
+    protected void validarAtivo() throws AndroideDesativadoException {  
         if (!isAtivo()) {
             throw new AndroideDesativadoException(
                 "O androide " + this.nome + " está desativado (Integridade = 0) e não pode executar ações."
@@ -119,11 +119,9 @@ public abstract class Androide {
         }
     }
     
-    public int getModificadorNivel() {
+    public int getModificadorNivel() { //altera consumo, xp e afins dependendo do nivel do androide
         return this.nivel / 10;
     }
-    
-
     
     protected void consumirRecursos(int custoBateria, int custoLubrificacao, int custoEstabilidade) {
         int modificador = getModificadorNivel();
@@ -146,7 +144,7 @@ public abstract class Androide {
     
     protected void recuperarAtributos(int ganhoBateria, int ganhoLubrificacao, int ganhoEstabilidade) {
         
-        if (!isAtivo()) return;
+        if (!isAtivo()) return;  //robo desativado não pode se recuperar
         
         this.bateria = limitarAtributo(this.bateria + Math.max(0, ganhoBateria));
         this.lubrificacao = limitarAtributo(this.lubrificacao + Math.max(0, ganhoLubrificacao));
