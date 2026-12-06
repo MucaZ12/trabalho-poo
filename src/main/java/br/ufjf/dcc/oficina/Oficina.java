@@ -26,12 +26,12 @@ public class Oficina {
         "FALCAO", "FALCAO_ORBITAL", "HOLO", "SENTINELA", "NAUTILUS", "TITA"
     };
 
-    private final List<Androide> androides;
-    private final Almoxarifado almoxarifado;
+    private final List<Androide> androides;     // Lista de androides cadastrados
+    private final Almoxarifado almoxarifado; 
 
-    private int turnoAtual;
-    private int unidadesTempoNoTurno;
-    private int totalAndroidesCriados;
+    private int turnoAtual;                     // Número do turno atual da simulação
+    private int unidadesTempoNoTurno;           //Contador de tempo (0 a 4)
+    private int totalAndroidesCriados;          // Histórico total de androides criados
 
     public Oficina() {
         this.androides = new ArrayList<>();
@@ -42,13 +42,14 @@ public class Oficina {
 
         carregarDadosIniciais();
     }
-
-    private void carregarDadosIniciais() {
+    
+    private void carregarDadosIniciais() {      //Chama o LeitorCSV para ler estoque.csv e androides.csv
         LeitorCSV.carregarEstoque(Paths.get("dados/estoque.csv"), this.almoxarifado);
         LeitorCSV.carregarAndroides(Paths.get("dados/androides.csv"), this);
     }
-
-    public boolean cadastrarAndroide(Androide novo) {
+    //Gestão da Frota:
+    
+    public boolean cadastrarAndroide(Androide novo) { // Adiciona androide se não for duplicado
         if (novo == null) {
             return false;
         }
@@ -98,6 +99,7 @@ public class Oficina {
         }
     }
 
+    //Controle de Tempo e Desgaste:
     private void avancarTempo() {
         this.unidadesTempoNoTurno++;
         if (this.unidadesTempoNoTurno >= 5) {
@@ -116,7 +118,7 @@ public class Oficina {
         }
     }
 
-    // ==================== ATIVIDADES ====================
+    //Execução de Atividades:
 
     public void executarTreino(Androide a) throws OficinaException {
         validarAtivo(a);
@@ -220,12 +222,13 @@ public class Oficina {
         avancarTempo();
     }
 
-    public void reporAlmoxarifado() {
+    //Regras do Almoxarifado e IO
+    public void reporAlmoxarifado() { // Aplica a regra de reposição (+5 itens se estoque < 3)
         this.almoxarifado.repor();
         System.out.println("Almoxarifado reabastecido com sucesso!");
     }
 
-    private void validarAtivo(Androide a) throws OficinaException {
+    private void validarAtivo(Androide a) throws OficinaException { // Garante que o androide não está desativado (Integridade > 0)
         if (a == null) {
             throw new OficinaException("Androide não encontrado ou não informado.");
         }
@@ -236,7 +239,7 @@ public class Oficina {
         }
     }
 
-    // ==================== ESTATÍSTICAS E ARQUIVOS ====================
+    //Getters e Estatísticas:
 
     public void exibirEstatisticas() {
         System.out.println("\n==================================================");
