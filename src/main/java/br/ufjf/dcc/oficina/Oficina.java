@@ -187,6 +187,8 @@ public class Oficina {
 
     /**
      * Executa a habilidade especial única do modelo (ou voar por padrão no Falcão Orbital).
+     * @param a
+     * @throws br.ufjf.dcc.excecao.OficinaException
      */
     public void usarHabilidadeEspecial(Androide a) throws OficinaException {
         usarHabilidadeEspecial(a, 1);
@@ -195,6 +197,9 @@ public class Oficina {
     /**
      * Executa a habilidade especial do androide. Para o Falcão Orbital:
      * opcao 1 = voar(), opcao 2 = aprenderPorReforco().
+     * @param a
+     * @param opcao
+     * @throws br.ufjf.dcc.excecao.OficinaException
      */
     public void usarHabilidadeEspecial(Androide a, int opcao) throws OficinaException {
         validarAtivo(a);
@@ -205,14 +210,14 @@ public class Oficina {
             } else {
                 ((Voador) a).voar();
             }
-        } else if (a instanceof Voador) {
-            ((Voador) a).voar();
-        } else if (a instanceof Holografico) {
-            ((Holografico) a).projetarHolograma();
-        } else if (a instanceof Submersivel) {
-            ((Submersivel) a).submergir();
-        } else if (a instanceof AutoReparavel) {
-            ((AutoReparavel) a).executarAutoReparo();
+        } else if (a instanceof Voador voador) {
+            voador.voar();
+        } else if (a instanceof Holografico holografico) {
+            holografico.projetarHolograma();
+        } else if (a instanceof Submersivel submersivel) {
+            submersivel.submergir();
+        } else if (a instanceof AutoReparavel autoReparavel) {
+            autoReparavel.executarAutoReparo();
         } else {
             throw new AtividadeInvalidaException(
                 "O modelo " + a.getNomeModelo() + " não possui habilidades especiais."
