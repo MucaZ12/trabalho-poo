@@ -16,7 +16,7 @@ import java.nio.file.Path;
  * Realiza a leitura e validação dos arquivos CSV de entrada (UTF-8),
  * ignorando linhas inválidas com aviso detalhado no console.
  *
- * @author Nome do Integrante (Matrícula)
+ * @author Miguel Ríspoli de Oliveira de Freitas (202565072AC)
  */
 public class LeitorCSV {
 
