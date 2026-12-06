@@ -247,9 +247,7 @@ public class Oficina {
     //Getters e Estatísticas:
 
     public void exibirEstatisticas() {
-        System.out.println("\n==================================================");
         System.out.println("            ESTATÍSTICAS DA OFICINA               ");
-        System.out.println("==================================================");
         System.out.println(" Total de androides criados: " + totalAndroidesCriados);
         System.out.println(" Androides atualmente na frota: " + androides.size());
         System.out.println(" Androides ativos: " + getQuantidadeAtivos());
@@ -275,7 +273,6 @@ public class Oficina {
         for (Insumo insumo : Insumo.values()) {
             System.out.printf(" - %s: %d un.%n", insumo.name(), almoxarifado.getQuantidade(insumo));
         }
-        System.out.println("==================================================");
     }
 
     public boolean exportarEstatisticas() {
