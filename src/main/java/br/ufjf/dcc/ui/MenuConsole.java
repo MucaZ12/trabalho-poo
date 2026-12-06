@@ -21,7 +21,7 @@ import java.util.Scanner;
 
 /**
  *
- * @author Murilo de Paiva Cazarim (202565074AC)
+ * @author Murilo de Paiva Cazarim (202565074AC) & Miguel Ríspoli de Oliveira de Freitas (202565072AC)
  */
 public class MenuConsole {
 
@@ -33,7 +33,7 @@ public class MenuConsole {
         this.scanner = new Scanner(System.in);
     }
 
-    public void iniciar() {
+    public void iniciar() { //executa o loop principal do programa até que a opção de encerramento seja digitada
         int opcao;
         do {
             exibirMenu();
@@ -54,7 +54,7 @@ public class MenuConsole {
         scanner.close();
     }
 
-    private void exibirMenu() {
+    private void exibirMenu() {  //imprime o menu e suas opções
         System.out.println("       OFICINA DE ANDROIDES - MENU PRINCIPAL      ");
         System.out.println(" 1. Cadastrar Androide");
         System.out.println(" 2. Listar Androides Cadastrados");
@@ -74,9 +74,9 @@ public class MenuConsole {
         System.out.println("16. Importar Androides (CSV)");
         System.out.println("17. Exportar Androides (CSV)");
         System.out.println("18. Encerrar Sistema");
-        System.out.println("==================================================");
+        System.out.println("=======================================\n");
     }
-
+    //redireciona o usuario para sua escolha
     private void processarOpcao(int opcao) throws OficinaException, EstoqueInsuficienteException {
         switch (opcao) {
             case 1 -> cadastrarAndroide();
@@ -101,7 +101,7 @@ public class MenuConsole {
         }
     }
 
-    // ==================== AÇÕES DO MENU ====================
+    // Ações do Menu:
 
     private void cadastrarAndroide() {
         System.out.println("\n--- CADASTRAR NOVO ANDROIDE ---");
@@ -139,7 +139,7 @@ public class MenuConsole {
         }
     }
 
-    private void removerAndroide() {
+    private void removerAndroide() { //remove pelo nome
         String nome = lerTextoNaoVazio("Informe o nome do androide a remover: ");
         if (oficina.removerAndroide(nome)) {
             System.out.println("Androide " + nome + " removido da frota.");
@@ -148,21 +148,21 @@ public class MenuConsole {
         }
     }
 
-    private void exibirInformacoesAndroide() {
+    private void exibirInformacoesAndroide() { //imprime os atributos de determinado Androide 
         Androide androide = selecionarAndroide();
         if (androide != null) {
             System.out.println("\n" + androide.exibirInformacoes());
         }
     }
 
-    private void exibirEstadoAtualAndroide() {
+    private void exibirEstadoAtualAndroide() { //imprimes enums de estado
         Androide androide = selecionarAndroide();
         if (androide != null) {
             System.out.println("\n" + androide.exibirEstadoAtual());
         }
     }
 
-    private void treinarNoCircuito() throws OficinaException {
+    private void treinarNoCircuito() throws OficinaException { //executa treino
         Androide androide = selecionarAndroide();
         if (androide != null) {
             oficina.executarTreino(androide);
@@ -170,7 +170,7 @@ public class MenuConsole {
         }
     }
 
-    private void mapearSetor() throws OficinaException {
+    private void mapearSetor() throws OficinaException { //executa o mapeamento
         Androide androide = selecionarAndroide();
         if (androide != null) {
             oficina.executarMapeamento(androide);
@@ -178,7 +178,7 @@ public class MenuConsole {
         }
     }
 
-    private void executarDiagnostico() throws OficinaException {
+    private void executarDiagnostico() throws OficinaException { 
         Androide androide = selecionarAndroide();
         if (androide != null) {
             oficina.executarDiagnostico(androide);
@@ -186,7 +186,7 @@ public class MenuConsole {
         }
     }
 
-    private void lubrificarAndroide() throws OficinaException, EstoqueInsuficienteException {
+    private void lubrificarAndroide() throws OficinaException, EstoqueInsuficienteException { 
         Androide androide = selecionarAndroide();
         if (androide == null) {
             return;
@@ -211,7 +211,7 @@ public class MenuConsole {
         System.out.println(androide.getNome() + " lubrificado com " + selecionado.name() + "!");
     }
 
-    private void recarregarAndroide() throws OficinaException {
+    private void recarregarAndroide() throws OficinaException { 
         Androide androide = selecionarAndroide();
         if (androide != null) {
             oficina.executarRecarga(androide);
@@ -219,7 +219,7 @@ public class MenuConsole {
         }
     }
 
-    private void disputarCompeticao() throws OficinaException {
+    private void disputarCompeticao() throws OficinaException { //faz o androide participar de torneio de robotica
         Androide androide = selecionarAndroide();
         if (androide != null) {
             oficina.executarCompeticao(androide);
@@ -233,7 +233,7 @@ public class MenuConsole {
             return;
         }
 
-        if (androide instanceof Autodidata && androide instanceof Voador) {
+        if (androide instanceof Autodidata && androide instanceof Voador) { 
             System.out.println("\nEste Falcão Orbital possui duas habilidades especiais:");
             System.out.println("1. Voar (+10 Estabilidade)");
             System.out.println("2. Aprender por Reforço (+40 Experiência, 1x por faixa de 10 níveis)");
@@ -255,7 +255,7 @@ public class MenuConsole {
         oficina.importarAndroides(caminho);
     }
 
-    // MÉTODOS AUXILIARES DE LEITURA
+    //Métodos Auxiliares de leitura:
 
     private Androide selecionarAndroide() {
         if (oficina.getAndroides().isEmpty()) {
