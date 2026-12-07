@@ -8,7 +8,7 @@ br.ufjf.dcc.habilidade.Autodidata, br.ufjf.dcc.io.EscritorCSV, br.ufjf.dcc.excec
 br.ufjf.dcc.excecao.AndroideDesativadoException, br.ufjf.dcc.excecao.AtividadeInvalidaException, br.ufjf.dcc.excecao.EstoqueInsuficienteException, 
 br.ufjf.dcc.excecao.InsumoIncompativelException, br.ufjf.dcc.excecao.LinhaCSVInvalidaException, br.ufjf.dcc.ui.Main, br.ufjf.dcc.ui.MenuConsole
 Diagrama UML: hierarquia de modelos de androides, interfaces de habilidades especiais, enumeradores de estado e camada de entrada e saída CSV (io)
-ADRs: autor principal dos ADRs 0002, 0004 e 0005; revisor dos ADRs 0001, 0003 e 0006
+ADRs: autor principal dos ADRs 0001, 0002 e 0006; revisor dos ADRs 0002, 0003, 0004 e 0005
 Funcionalidades: modelagem dos atributos e cálculo de integridade, modificador de nível, regras das atividades por modelo, atualização automática de 
 firmware, habilidades especiais, leitura/validação e exportação de arquivos CSV
 
@@ -17,6 +17,6 @@ Classes e pacotes: br.ufjf.dcc.oficina.Oficina, br.ufjf.dcc.almoxarifado.Almoxar
 br.ufjf.dcc.enums.EstadoBateria, br.ufjf.dcc.enums.EstadoLubrificacao, br.ufjf.dcc.enums.EstadoEstabilidade, br.ufjf.dcc.ui.MenuConsole,
 br.ufjf.dcc.io.LeitorCSV
 Diagrama UML: núcleo de gestão da oficina, almoxarifado e insumos, hierarquia de exceções de domínio e interface de usuário (ui)
-ADRs: autor principal dos ADRs 0001, 0003 e 0006; revisor dos ADRs 0002, 0004 e 0005
+ADRs: autor principal dos ADRs 0002, 0003, 0004 e 0005; revisor dos ADRs 0001, 0002 e 0006
 Funcionalidades: cadastro, listagem, busca e remoção de androides, controle de passagem do tempo por turnos e desgaste natural, gestão de estoque e 
 compatibilidade de insumos, estatísticas globais da oficina, hierarquia de exceções e menu interativo via console
