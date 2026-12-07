@@ -28,8 +28,8 @@ A classe `FalcaoOrbital` herda diretamente de `Falcao`.
   descartada por obrigar a duplicação de todas as tabelas de atividades e desgaste do `Falcao`.
 
 ## Consequências
-+ Melhora o reuso de código e aplica polimorfismo e o princípio Aberto/Fechado (SOLID),
-  pois novos modelos podem ser adicionados sem alterar a `Oficina`. 
++ Melhora o reuso de código e aplica polimorfismo e o princípio Aberto/Fechado (SOLID) dentro da hierarquia: 
+as regras de cada atividade de um modelo novo ficam só na sua subclasse, e o fluxo das atividades em Androide e na Oficina não muda.
 - Como ponto de atenção, exige cuidado na verificação de compatibilidade de insumos 
   para não herdar óleos incompatíveis do `Falcao` no `FalcaoOrbital`.
 

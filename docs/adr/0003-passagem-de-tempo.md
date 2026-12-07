@@ -32,6 +32,7 @@ aplique suas perdas no modo de espera executando o seu próprio sofrerDesgasteTu
 Encapsulamento Rígido da Atualização de Firmware:
 Para impedir que o firmware seja acionado indevidamente por fora, 
 defini o método de atualização com visibilidade protegida dentro da classe base Androide,
+defini o método de atualização como protected abstract dentro da classe base Androide,
 isolando ele completamente da API pública da oficina e da interface de usuário.
 Acoplei a execução do firmware diretamente ao processo de ganho de experiência (ganharExperiencia).
 Dessa forma, no momento em que a experiência atinge ou supera 100 pontos e o nível do androide é incrementado,
@@ -46,8 +47,11 @@ Oficina ou o MenuConsole precisem intervir.
 - Criar uma classe isolada GerenciadorTempo:
   Descartada: Adicionaria complexidade desnecessária ao projeto para controlar apenas dois contadores inteiros.
   A classe Oficina já atua como o controlador central do domínio.
+- Deixar atualizarFirmware() private em Androide, com os modelos informando só o valor do bônus: seria a proteção 
+  mais forte, mas exigiria mudar todos os modelos. Mantivemos o protected e aceitamos a limitação abaixo.
 
 ## Consequências
++ O firmware não faz parte de nenhuma API pública: o menu e a Oficina não conseguem chamá-lo.
 + Garante que a atualização de firmware é imune a chamadas indevidas pela camada de apresentação (MenuConsole).
 + A passagem do tempo fica centralizada em um único ponto (avancarTempo()), garantindo que apenas ações válidas 
   consumam unidades de tempo. 
