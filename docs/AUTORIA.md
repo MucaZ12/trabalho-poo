@@ -16,7 +16,14 @@ firmware, habilidades especiais, leitura/validação e exportação de arquivos 
 Classes e pacotes: br.ufjf.dcc.oficina.Oficina, br.ufjf.dcc.almoxarifado.Almoxarifado, br.ufjf.dcc.almoxarifado.Insumo, br.ufjf.dcc.enums.EstadoIntegridade,
 br.ufjf.dcc.enums.EstadoBateria, br.ufjf.dcc.enums.EstadoLubrificacao, br.ufjf.dcc.enums.EstadoEstabilidade, br.ufjf.dcc.ui.MenuConsole,
 br.ufjf.dcc.io.LeitorCSV
-Diagrama UML: núcleo de gestão da oficina, almoxarifado e insumos, hierarquia de exceções de domínio e interface de usuário (ui)
+Diagrama UML: oficina, almoxarifado e insumos, interface de usuário (ui), Leitor CSV e enumeradores.
 ADRs: autor principal dos ADRs 0002, 0003, 0004 e 0005; revisor dos ADRs 0001, 0002 e 0006
 Funcionalidades: cadastro, listagem, busca e remoção de androides, controle de passagem do tempo por turnos e desgaste natural, gestão de estoque e 
 compatibilidade de insumos, estatísticas globais da oficina, hierarquia de exceções e menu interativo via console
+
+
+
+
+
+
+
