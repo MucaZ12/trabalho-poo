@@ -2,8 +2,8 @@
 
 Status: Aceita
 Data: 2026-12-05
-Autor principal: Murilo de Paiva Cazarim (202565074AC)
-Revisor: Miguel Ríspoli de Oliveira de Freitas (202565072AC)
+Autor principal: Miguel Ríspoli de Oliveira de Freitas (202565072AC)
+Revisor: Murilo de Paiva Cazarim (202565074AC)
 
 ## Contexto
 Precisei estruturar o controle de estoque dos sete insumos fixos utilizados na lubrificação dos androides, garantindo a diminuição de uma unidade a 
