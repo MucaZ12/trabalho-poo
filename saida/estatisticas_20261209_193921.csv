@@ -1,0 +1,21 @@
+indicador;valor
+Total de androides criados;13
+Androides ativos;12
+Androides desativados;1
+Turno atual;1
+Unidades de tempo no turno;0
+Androide com maior nível;Gagarin (Nível 45)
+Androide com menor nível;Prisma (Nível 0)
+Modelo FALCAO;2
+Modelo FALCAO_ORBITAL;2
+Modelo HOLO;3
+Modelo SENTINELA;2
+Modelo NAUTILUS;2
+Modelo TITA;2
+Estoque OLEO_SINTETICO;2
+Estoque OLEO_AVIACAO;0
+Estoque LUBRIFICANTE_GRAFITE;6
+Estoque OLEO_SILICONE;3
+Estoque GRAXA_LITIO;1
+Estoque GRAXA_ALTA_PRESSAO;8
+Estoque KIT_MANUTENCAO;4
