@@ -32,7 +32,6 @@ aplique suas perdas no modo de espera executando o seu próprio sofrerDesgasteTu
 Encapsulamento Rígido da Atualização de Firmware:
 Para impedir que o firmware seja acionado indevidamente por fora, 
 defini o método de atualização com visibilidade protegida dentro da classe base Androide,
-defini o método de atualização como protected abstract dentro da classe base Androide,
 isolando ele completamente da API pública da oficina e da interface de usuário.
 Acoplei a execução do firmware diretamente ao processo de ganho de experiência (ganharExperiencia).
 Dessa forma, no momento em que a experiência atinge ou supera 100 pontos e o nível do androide é incrementado,

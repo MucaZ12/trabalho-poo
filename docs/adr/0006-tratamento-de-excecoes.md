@@ -21,6 +21,7 @@ AtividadeInvalidaException: Lançada quando o androide não possui os requisitos
 EstoqueInsuficienteException: Lançada quando a quantidade em estoque do insumo solicitado for menor ou igual a zero.
 InsumoIncompativelException: Lançada quando o modelo do androide não aceita o insumo selecionado.
 LinhaCSVInvalidaException: Lançada quando algum dado CSV lido não é compatível.
+
 Mecanismo de Desacoplamento e Captura (UI): As classes de domínio (Androide, Almoxarifado) e de controle (Oficina) efetuam as validações e
 propagam as falhas declarando throws OficinaException.
 A classe MenuConsole envolve as invocações em blocos try-catch, tratando cada tipo de exceção individualmente,
