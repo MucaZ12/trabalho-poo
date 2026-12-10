@@ -11,12 +11,13 @@ no console, problemas na leitura de arquivos CSV e violações das regras de neg
 impedindo qualquer interrupção não planejada da execução.
 
 ## Decisão
-Classe Base do Domínio: Criei OficinaException, herdando diretamente de object.Exception, 
+Classe Base do Domínio: Criei OficinaException, herdando diretamente de java.lang.Exception,
 para servir de tipo ancestral a todos os erros previsíveis do sistema.
 Exceções Especializadas: AndroideDesativadoException: Lançada ao tentar submeter androides inativos (integridade = 0) a qualquer atividade.
 AtividadeInvalidaException: Lançada quando o androide não possui os requisitos ou habilidades para executar a ação solicitada.
 EstoqueInsuficienteException: Lançada quando a quantidade em estoque do insumo solicitado for menor ou igual a zero.
 InsumoIncompativelException: Lançada quando o modelo do androide não aceita o insumo selecionado.
+LinhaCSVInvalidaException: Lançada quando algum dado CSV lido não é compatível.
 Mecanismo de Desacoplamento e Captura (UI): As classes de domínio (Androide, Almoxarifado) e de controle (Oficina) efetuam as validações e
 propagam as falhas declarando throws OficinaException.
 A classe MenuConsole envolve as invocações em blocos try-catch, tratando cada tipo de exceção individualmente,

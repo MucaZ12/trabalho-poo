@@ -77,7 +77,7 @@ public class MenuConsole {
         System.out.println("=======================================\n");
     }
     //redireciona o usuario para sua escolha
-    private void processarOpcao(int opcao) throws OficinaException, EstoqueInsuficienteException {
+    private void processarOpcao(int opcao) throws OficinaException{
         switch (opcao) {
             case 1 -> cadastrarAndroide();
             case 2 -> oficina.listarAndroides();

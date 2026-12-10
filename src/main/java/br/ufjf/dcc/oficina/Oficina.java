@@ -138,7 +138,7 @@ public class Oficina {
         avancarTempo();
     }
 
-    public void executarLubrificacao(Androide a, Insumo insumo) throws OficinaException, EstoqueInsuficienteException {
+    public void executarLubrificacao(Androide a, Insumo insumo) throws OficinaException {
         validarAtivo(a);
         if (insumo == null) {
             throw new InsumoIncompativelException("Insumo não informado.");

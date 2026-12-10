@@ -8,7 +8,7 @@ package br.ufjf.dcc.excecao;
  *
  * @author Murilo de Paiva Cazarim (202565074AC)
  */
-public class EstoqueInsuficienteException extends Exception{
+public class EstoqueInsuficienteException extends OficinaException{
     
     public EstoqueInsuficienteException(String mensagem) {
         super(mensagem);
