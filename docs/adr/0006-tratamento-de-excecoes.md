@@ -20,7 +20,7 @@ AndroideDesativadoException: Lançada ao tentar submeter androides inativos (int
 AtividadeInvalidaException: Lançada quando o androide não possui os requisitos ou habilidades para executar a ação solicitada.
 EstoqueInsuficienteException: Lançada quando a quantidade em estoque do insumo solicitado for menor ou igual a zero.
 InsumoIncompativelException: Lançada quando o modelo do androide não aceita o insumo selecionado.
-LinhaCSVInvalidaException: Lançada quando algum dado CSV lido não é compatível.
+LinhaCSVInvalidaException: Lançada quando alguma linha ou coluna do arquivo CSV lido possui algum erro.
 
 Mecanismo de Desacoplamento e Captura (UI): As classes de domínio (Androide, Almoxarifado) e de controle (Oficina) efetuam as validações e
 propagam as falhas declarando throws OficinaException.
