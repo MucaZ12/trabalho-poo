@@ -57,6 +57,6 @@ public class Almoxarifado {
         }
     }
     public Map<Insumo, Integer> getEstoque(){
-        return Collections.unmodifiableMap(this.estoque); //retorna uma cópia do mapa para consultas
+        return Collections.unmodifiableMap(this.estoque);
     }
 }
