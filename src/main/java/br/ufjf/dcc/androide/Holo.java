@@ -17,8 +17,7 @@ public class Holo extends Androide implements Holografico {
         super(nome, idade);
     }
 
-    public Holo(String nome, int idade, int nivel, int experiencia,
-                int bateria, int lubrificacao, int estabilidade) {
+    public Holo(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
         super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 

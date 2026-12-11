@@ -14,8 +14,7 @@ public class Sentinela extends Androide {
         super(nome, idade);
     }
 
-    public Sentinela(String nome, int idade, int nivel, int experiencia,
-                     int bateria, int lubrificacao, int estabilidade) {
+    public Sentinela(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
         super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 

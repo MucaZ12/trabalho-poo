@@ -17,8 +17,7 @@ public class Tita extends Androide implements AutoReparavel {
         super(nome, idade);
     }
 
-    public Tita(String nome, int idade, int nivel, int experiencia,
-                int bateria, int lubrificacao, int estabilidade) {
+    public Tita(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
         super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 

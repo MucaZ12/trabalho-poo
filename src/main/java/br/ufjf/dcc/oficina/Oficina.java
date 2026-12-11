@@ -86,7 +86,7 @@ public class Oficina {
             System.out.println("Nenhum androide cadastrado na oficina.");
             return;
         }
-        System.out.println("\n--- FROTA DE ANDROIDES ---");
+        System.out.println("\nFROTA DE ANDROIDES");
         for (int i = 0; i < this.androides.size(); i++) {
             Androide a = this.androides.get(i);
             System.out.printf("%d. %s [%s] | Nível: %d | Integridade: %d (%s)%n",
@@ -269,7 +269,7 @@ public class Oficina {
         System.out.println(" Androide de Menor Nível: "
                 + (menor != null ? menor.getNome() + " (Nível " + menor.getNivel() + ")" : "Nenhum"));
 
-        System.out.println("\n--- Estado do Almoxarifado ---");
+        System.out.println("\nEstado do Almoxarifado");
         for (Insumo insumo : Insumo.values()) {
             System.out.printf(" - %s: %d un.%n", insumo.name(), almoxarifado.getQuantidade(insumo));
         }

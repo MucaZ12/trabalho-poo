@@ -104,7 +104,7 @@ public class MenuConsole {
     // Ações do Menu:
 
     private void cadastrarAndroide() {
-        System.out.println("\n--- CADASTRAR NOVO ANDROIDE ---");
+        System.out.println("\nCADASTRAR NOVO ANDROIDE");
         System.out.println("Modelos disponíveis:");
         System.out.println("1. Falcão");
         System.out.println("2. Falcão Orbital");
@@ -120,7 +120,7 @@ public class MenuConsole {
         }
 
         String nome = lerTextoNaoVazio("Nome do androide: ");
-        int idade = lerInteiroNaoNegativo("Idade (anos desde a montagem): ");
+        int idade = lerInteiroNaoNegativo("Idade: ");
 
         Androide novo = switch (modeloOpcao) {
             case 1 -> new Falcao(nome, idade);

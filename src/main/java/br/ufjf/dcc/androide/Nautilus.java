@@ -17,8 +17,7 @@ public class Nautilus extends Androide implements Submersivel {
         super(nome, idade);
     }
 
-    public Nautilus(String nome, int idade, int nivel, int experiencia,
-                    int bateria, int lubrificacao, int estabilidade) {
+    public Nautilus(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
         super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 

@@ -9,6 +9,7 @@ package br.ufjf.dcc.enums;
  * @author Miguel Ríspoli de Oliveira de Freitas (202565072AC)
  */
 public enum EstadoBateria {
+    
     BATERIA_BAIXA("Bateria Baixa"),
     CARREGADO("Carregado");
     
