@@ -8,9 +8,9 @@ Revisor: Miguel Ríspoli de Oliveira de Freitas (202565072AC)
 ## Contexto
 O sistema deve suportar cinco habilidades especiais distintas (`voar()`, `projetarHolograma()`,
 `submergir()`, `executarAutoReparo()` e `aprenderPorReforco()`), distribuídas apenas entre determinados modelos,
-sendo que o `FalcaoOrbital` acumula duas habilidades (`Voador` e `Autodidata`).Além disso, 
+sendo que o `FalcaoOrbital` acumula duas habilidades (`Voador` e `Autodidata`). Além disso, 
 o uso de qualquer habilidade exige que o androide esteja ativo, consome 1 unidade de tempo da oficina e,
-no caso de `aprenderPorReforco()`,só pode ocorrer uma vez por faixa de 10 níveis (`0-9`, `10-19`, ..., `90-99`).
+no caso de `aprenderPorReforco()`, só pode ocorrer uma vez por faixa de 10 níveis (`0-9`, `10-19`, ..., `90-99`).
 
 ## Decisão
 Criei o pacote `br.ufjf.dcc.habilidade` com cinco interfaces (`Voador`, `Holografico`, `Submersivel`, 
