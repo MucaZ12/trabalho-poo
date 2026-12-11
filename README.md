@@ -1,10 +1,10 @@
-# 🤖 Oficina de Androides — DCC025 (Orientação a Objetos)
+Oficina de Androides — DCC025 (Orientação a Objetos)
 
 Sistema desenvolvido em Java puro (JDK padrão) para o gerenciamento completo de uma oficina de manutenção, treinamento, diagnóstico, competições e controle de estoque de androides, como trabalho prático da disciplina **DCC025 — Orientação a Objetos** (Departamento de Ciência da Computação — UFJF).
 
 ---
 
-## 📋 Sobre o Projeto
+Sobre o Projeto
 
 A aplicação simula a rotina operacional de uma oficina especializada em seis modelos distintos de androides (**Falcão**, **Falcão Orbital**, **Holo**, **Sentinela**, **Nautilus** e **Titã**). O sistema controla atributos dinâmicos (nível, experiência, bateria, lubrificação, estabilidade e integridade), passagem de tempo por turnos, desgaste natural, atualização automática de firmware, habilidades especiais e persistência de dados via arquivos CSV.
 
@@ -19,7 +19,7 @@ A aplicação simula a rotina operacional de uma oficina especializada em seis m
 
 ---
 
-## 🏗️ Arquitetura e Pacotes
+Arquitetura e Pacotes
 
 O projeto foi modularizado seguindo os princípios de **Programação Orientada a Objetos** e **S.O.L.I.D.** (SRP, OCP, LSP e ISP):
 
@@ -42,7 +42,7 @@ O projeto foi modularizado seguindo os princípios de **Programação Orientada 
 
 ---
 
-## 🚀 Como Executar
+Como Executar
 
 ### Pré-requisitos
 * **Java Development Kit (JDK) 17** ou superior instalado (sem dependências externas).
@@ -62,14 +62,14 @@ java -cp out br.ufjf.dcc.ui.Main
 
 ---
 
-## 📄 Documentação Complementar
+Documentação Complementar
 
 * **Diagrama de Classes UML:** Disponível na raiz do repositório/entrega, detalhando pacotes, visibilidades (`+`, `-`, `#`), herança, realização de interfaces, composição, agregação e dependências.
 * **Decisões Arquiteturais (ADRs):** Registradas em `docs/adr/`, justificando as escolhas de modelagem, alternativas descartadas e consequências.
 
 ---
 
-## 👥 Autores
+Autores
 
 * **Murilo de Paiva Cazarim** — Matrícula `202565074AC`
 * **Miguel Ríspoli de Oliveira de Freitas** — Matrícula `202565072AC`
