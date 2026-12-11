@@ -6,26 +6,29 @@ Autor principal: Miguel Ríspoli de Oliveira de Freitas (202565072AC)
 Revisor: Murilo de Paiva Cazarim (202565074AC)
 
 ## Contexto
-Precisei estruturar o controle de estoque dos sete insumos fixos utilizados na lubrificação dos androides, garantindo a diminuição de uma unidade a 
-cada uso e aplicando a regra de reposição (+5 unidades para insumos com menos de 3 unidades). Além disso, cada modelo aceita apenas insumos específicos 
-e a compatibilidade não é herdada: o `FalcaoOrbital` herda de `Falcao`, mas não pode utilizar `OLEO_SINTETICO`.
+Precisei estruturar o controle de estoque dos sete insumos fixos utilizados na lubrificação dos androides, 
+garantindo a diminuição de uma unidade a cada uso e aplicando a regra de reposição 
+(+5 unidades para insumos com menos de 3 unidades). Além disso, cada modelo aceita apenas insumos específicos e 
+a compatibilidade não é herdada: o `FalcaoOrbital` herda de `Falcao`, mas não pode utilizar `OLEO_SINTETICO`.
 
 ## Decisão
-No pacote `br.ufjf.dcc.almoxarifado`, criei o enumerador `Insumo` associando cada constante ao seu bônus numérico de lubrificação (`+20`, `+35` ou `+50`). 
-Na classe `Almoxarifado`, encapsulei um `EnumMap<Insumo, Integer>` privado inicializado com zero para todos os insumos, expondo apenas operações controladas 
-(`getQuantidade`, `definirQuantidade`, `retirar` retornando `boolean` e `repor`) e devolvendo `Collections.unmodifiableMap` em `getEstoque()`. Além disso, centralizei a 
-validação de compatibilidade na classe `Oficina` (`validarCompatibilidadeInsumo`), onde comparo o retorno de `getNomeModelo()` (`"FALCAO"` versus 
-`"FALCAO_ORBITAL"`) com `switch` antes de acionar a lubrificação ou retirar unidades do estoque, lançando `InsumoIncompativelException` ou `EstoqueInsuficienteException` 
-em caso de falha.
+No pacote `br.ufjf.dcc.almoxarifado`, criei o enumerador `Insumo` associando cada constante ao seu bônus numérico
+de lubrificação. Na classe `Almoxarifado`, encapsulei um `EnumMap<Insumo, Integer>` privado inicializado com zero para 
+todos os insumos, expondo apenas operações controladas (`getQuantidade`, `definirQuantidade`, `retirar` e `repor`)
+e devolvendo `Collections.unmodifiableMap` em `getEstoque()`. Além disso, centralizei a validação de compatibilidade 
+na classe `Oficina` (`validarCompatibilidadeInsumo`), onde comparo o retorno de `getNomeModelo()` (`"FALCAO"` versus 
+`"FALCAO_ORBITAL"`) com `switch` antes de acionar a lubrificação ou retirar unidades do estoque, lançando 
+`InsumoIncompativelException` ou `EstoqueInsuficienteException` em caso de falha.
 
 ## Alternativas consideradas
-- Validar compatibilidade com polimorfismo ou `instanceof` na hierarquia de `Androide`: descartei essa opção porque `FalcaoOrbital` é subclasse de `Falcao`,
-  o que faria `androide instanceof Falcao` aceitar indevidamente o `OLEO_SINTETICO` caso sobrescrevesse o método para lançar erro.
-- Armazenar objetos de insumo com atributo `quantidade` em uma `ArrayList`: também descartei essa abordagem por permitir duplicidade de chaves e exigir 
-  buscas lineares em vez de acesso direto por enumeração.
+- Validar compatibilidade com polimorfismo ou `instanceof` na hierarquia de `Androide`: descartei essa opção porque 
+  `FalcaoOrbital` é subclasse de `Falcao`, o que faria `androide instanceof Falcao` aceitar indevidamente o 
+  `OLEO_SINTETICO` caso sobrescrevesse o método para lançar erro.
+- Armazenar objetos de insumo com atributo `quantidade` em uma `ArrayList`: também descartei essa opção por permitir 
+  duplicidade de chaves e exigir buscas lineares em vez de acesso direto por enumeração.
 
 ## Consequências
-+ Com essa decisão, garanti um forte encapsulamento do estoque (nenhuma classe externa altera quantidades diretamente),
++ Foi garantido um forte encapsulamento do estoque (nenhuma classe externa altera quantidades diretamente),
   apliquei o Princípio da Responsabilidade Única (SRP) ao separar o armazenamento de estoque (`Almoxarifado`)
   da orquestração das regras da oficina (`Oficina`) e eliminei falhas de herança na compatibilidade do `FalcaoOrbital`.
 - Em contrapartida, a inclusão de um novo modelo no sistema exigirá atualizar o `switch` de compatibilidade 
